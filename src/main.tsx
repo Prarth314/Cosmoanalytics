@@ -27,6 +27,13 @@ try {
   console.error('[COSMOLYTICS] Fatal error during initialization:', error);
   const rootEl = document.getElementById('root');
   if (rootEl) {
-    rootEl.innerHTML = `<div style="color: red; padding: 20px; font-family: monospace;"><h1>COSMOLYTICS Error</h1><pre>${error}</pre></div>`;
+    const container = document.createElement('div');
+    container.style.cssText = 'color: red; padding: 20px; font-family: monospace;';
+    const title = document.createElement('h1');
+    title.textContent = 'COSMOLYTICS Error';
+    const details = document.createElement('pre');
+    details.textContent = error instanceof Error ? error.message : String(error);
+    container.append(title, details);
+    rootEl.replaceChildren(container);
   }
 }
